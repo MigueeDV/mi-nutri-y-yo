@@ -1,0 +1,98 @@
+/* Estilos complementarios para Mi Nutri y Yo */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Compensa la altura del navbar fijo al navegar por anclas */
+section[id],
+div[id="metodo"] {
+  scroll-margin-top: 5.5rem;
+}
+
+/* Ajuste tipográfico editorial para Fraunces */
+.font-serif {
+  font-variation-settings: "opsz" 32;
+}
+
+/* Sombra sutil al hacer scroll en la barra de navegación */
+#navbar.is-scrolled {
+  box-shadow: 0 8px 24px -12px rgba(31, 41, 55, 0.12);
+}
+
+/* Acordeón FAQ con transición suave mediante grid-template-rows */
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s ease;
+}
+
+.faq-panel[hidden] {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+}
+
+.faq-panel.is-open {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.faq-panel-inner {
+  overflow: hidden;
+}
+
+.faq-item .faq-trigger[aria-expanded="true"] .faq-icon {
+  transform: rotate(45deg);
+  background-color: #2D5A4C;
+  color: #FFFFFF;
+}
+
+/* Animación de entrada sutil al hacer scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Animación de barras ilustrativas en la Ficha InBody */
+.inbody-bar {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+}
+
+.reveal.is-visible .inbody-bar {
+  transform: scaleX(1);
+}
+
+/* Anillo de foco accesible */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #D97757;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .faq-panel,
+  .faq-icon,
+  .inbody-bar {
+    transform: none;
+    transition: none;
+  }
+}
